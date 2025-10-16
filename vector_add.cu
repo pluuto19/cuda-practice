@@ -36,7 +36,7 @@ int main(void) {
     cudaMemcpy(d_a, a, N * sizeof(int), cudaMemcpyHostToDevice);
     cudaMemcpy(d_b, b, N* sizeof(int), cudaMemcpyHostToDevice);
 
-    device_add<<<1,1>>>(d_a,d_b,d_c);
+    device_add<<<N,1>>>(d_a,d_b,d_c);
 
     cudaMemcpy(c, d_c, N * sizeof(int), cudaMemcpyDeviceToHost);
     cudaDeviceSynchronize();
